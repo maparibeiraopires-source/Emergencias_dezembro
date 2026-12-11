@@ -35,8 +35,24 @@
   .photo-section { margin-top:20px; break-inside:auto; }
   .photo-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:10px 0 18px; }
   .photo-card { border:1px solid var(--linha); border-radius:4px; padding:5px; break-inside:avoid; background:#fff; }
-  .photo-card img { display:block; width:100%; height:42mm; object-fit:cover; background:#f0f3f7; }
+  .photo-card img { display:block; width:100%; height:42mm; object-fit:cover; background:#f0f3f7; cursor:zoom-in; transition:transform .18s ease; }
+  .photo-card img:hover { filter:brightness(.96); }
   .photo-card figcaption { font-size:9px; color:#526171; text-align:center; padding:5px 2px 1px; }
+  .photo-lightbox { position:fixed; inset:0; z-index:99999; display:none; align-items:center; justify-content:center; padding:64px 18px 24px; background:rgba(8,16,27,.94); }
+  .photo-lightbox.is-open { display:flex; }
+  .photo-lightbox img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; transform:scale(1); transform-origin:center; cursor:zoom-in; }
+  .photo-lightbox img.is-zoomed { cursor:zoom-out; }
+  .lightbox-toolbar { position:absolute; top:12px; right:14px; display:flex; align-items:center; gap:8px; }
+  .lightbox-toolbar button { min-width:42px; height:40px; border:1px solid #ffffff70; border-radius:6px; padding:0 12px; background:#172638; color:#fff; font-size:20px; cursor:pointer; }
+  .lightbox-toolbar button:hover { background:#0756a3; }
+  .lightbox-caption { position:absolute; left:12px; right:12px; bottom:10px; color:#fff; text-align:center; font:13px Arial,sans-serif; text-shadow:0 1px 3px #000; pointer-events:none; }
+  body.lightbox-active { overflow:hidden; }
+  @media (max-width:600px) {
+    .photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+    .photo-card img { height:34vw; }
+    .photo-lightbox { padding:70px 8px 40px; }
+    .lightbox-toolbar button { min-width:38px; height:38px; }
+  }
   .photo-missing { display:flex; align-items:center; justify-content:center; text-align:center; height:42mm; background:#f1f4f8; color:#687687; font-size:10px; border:1px dashed #b9c6d4; }
   @media print { .photo-grid { gap:6px; } .photo-card img, .photo-missing { height:38mm; } }
   @page { size:A4; margin:0; }
@@ -59,17 +75,17 @@
   <h1>Relatório de ocorrências e serviços</h1>
   <p class="subtitle">Secretaria de Desenvolvimento Regional de Ouro Fino · Novembro e dezembro de 2026</p>
 
-  <h2>1. Novembro — panorama do período</h2>
+  <h2>1. Panorama do período - de 04 a 10 de Dezembro</h2>
   <div class="kpis">
-    <div class="kpi"><div class="value">271</div><div class="label">Ocorrências no período de 03 a 30/11</div></div>
+    <div class="kpi"><div class="value">271</div><div class="label">Mês com mais ordens de serviço Novembro - período de 03 a 30/11</div></div>
     <div class="kpi"><div class="value">9,68</div><div class="label">Média diária · 28 dias corridos</div></div>
-    <div class="kpi"><div class="value">110</div><div class="label">Registros discriminados no resumo de serviços</div></div>
-    <div class="kpi"><div class="value">11</div><div class="label">Ruas com maior número de ocorrências listadas</div></div>
+    <div class="kpi"><div class="value">110</div><div class="label">Ordens de serviço de 01 a 10 de Dezembro </div></div>
+    <div class="kpi"><div class="value">11</div><div class="label">Ruas e quantidade de ordens de serviço </div></div>
   </div>
 
-  <h2>2. Novembro — resumo dos serviços</h2>
+  <h2>2. Dezembro — Total de Ordens de serviço de 01 a 10 de Dezembro</h2>
   <table>
-    <thead><tr><th>Serviço</th><th class="num">Quantidade</th></tr></thead>
+    <thead><tr><th>Tipo de Serviço</th><th class="num">Quantidade</th></tr></thead>
     <tbody>
       <tr><td>Remoção de Árvores</td><td class="num">21</td></tr>
       <tr><td>Manutenção/Reparo em Vias</td><td class="num">21</td></tr>
@@ -88,7 +104,7 @@
     <tfoot><tr><td>Total</td><td class="num">110</td></tr></tfoot>
   </table>
 
-  <h2>3. Novembro — ruas com maior número de ocorrências</h2>
+  <h2>3. Dezembro — Locais com maior número de Ordens de Serviço - Total</h2>
   <table>
     <thead><tr><th>Local</th><th>Bairro</th><th class="num">Ocorrências</th></tr></thead>
     <tbody>
@@ -126,7 +142,7 @@
   <p>Em dezembro foram registradas aproximadamente 78,2% mais ocorrências por dia do que na média diária do período analisado de novembro.</p>
   <div class="note"><strong>Períodos considerados:</strong> novembro, de 03 a 30/11 (28 dias corridos); dezembro, de 07 a 10/12 (4 dias). O comparativo utiliza as médias diárias informadas.</div>
 
-  <h2>5. Dezembro — atendimento de ocorrências emergenciais (07 a 10/12)</h2>
+  <h2>5. Dezembro — números de ocorrências emergenciais (período de 07 a 10 de Dezembro)</h2>
   <p>As equipes atuaram em ocorrências emergenciais com foco na desobstrução, recuperação e liberação das vias, incluindo atendimentos mecanizados e apoio a veículos pesados.</p>
   <table>
     <thead><tr><th>Serviço emergencial realizado</th><th class="num">Quantidade</th></tr></thead>
@@ -153,181 +169,161 @@
       <img src="1.jpeg" alt="Registro fotográfico 1" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 1.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 1</figcaption>
+      <figcaption>Rua Ouro Verde</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="2.jpeg" alt="Registro fotográfico 2" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 2.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 2</figcaption>
+      <figcaption>Rua Planura</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="3.jpeg" alt="Registro fotográfico 3" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 3.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 3</figcaption>
+      <figcaption>Av Vereador Rubens Mazieiro</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="4.jpeg" alt="Registro fotográfico 4" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 4.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 4</figcaption>
+      <figcaption>Rua Planura</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="5.jpeg" alt="Registro fotográfico 5" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 5.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 5</figcaption>
+      <figcaption>Estrada da Casa Vermelha</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="6.jpeg" alt="Registro fotográfico 6" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 6.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 6</figcaption>
+      <figcaption>Rua José de Alencar</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="7.jpeg" alt="Registro fotográfico 7" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 7.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 7</figcaption>
+      <figcaption>Rua Alto da Serra</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="8.jpeg" alt="Registro fotográfico 8" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 8.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 8</figcaption>
+      <figcaption>Marginal esquerda Rod. Índio Tibiriça</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="9.jpeg" alt="Registro fotográfico 9" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 9.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 9</figcaption>
+      <figcaption>Rua Planura</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="10.jpeg" alt="Registro fotográfico 10" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 10.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 10</figcaption>
+      <figcaption>Rua João Batista de Campos</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="11.jpeg" alt="Registro fotográfico 11" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 11.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 11</figcaption>
+      <figcaption>Rua Alzira</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="12.jpeg" alt="Registro fotográfico 12" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 12.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 12</figcaption>
+      <figcaption>Avenida Eduardo Valeriano Nardelli</figcaption>
     </figure>
-    <figure class="photo-card">
-      <img src="13.jpeg" alt="Registro fotográfico 13" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="photo-missing" style="display:none">Foto 13.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 13</figcaption>
-    </figure>
-    <figure class="photo-card">
-      <img src="14.jpeg" alt="Registro fotográfico 14" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="photo-missing" style="display:none">Foto 14.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 14</figcaption>
-    </figure>
+  
     <figure class="photo-card">
       <img src="15.jpeg" alt="Registro fotográfico 15" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 15.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 15</figcaption>
+      <figcaption>Avenida do Somma </figcaption>
     </figure>
     <figure class="photo-card">
       <img src="17.jpeg" alt="Registro fotográfico 17" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 17.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 17</figcaption>
+      <figcaption>Avenida Eduardo Valeriano Nardelli</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="18.jpeg" alt="Registro fotográfico 18" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 18.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 18</figcaption>
+      <figcaption>Avenida Eduardo Valeriano Nardelli</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="19.jpeg" alt="Registro fotográfico 19" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 19.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 19</figcaption>
+      <figcaption>Avenida Eduardo Valeriano Nardelli</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="20.jpeg" alt="Registro fotográfico 20" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 20.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 20</figcaption>
+      <figcaption>Avenida do Somma</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="21.jpeg" alt="Registro fotográfico 21" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 21.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 21</figcaption>
+      <figcaption>Avenida do Somma</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="22.jpeg" alt="Registro fotográfico 22" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 22.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 22</figcaption>
+      <figcaption>Avenida do Somma</figcaption>
     </figure>
-    <figure class="photo-card">
-      <img src="23.jpeg" alt="Registro fotográfico 23" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="photo-missing" style="display:none">Foto 23.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 23</figcaption>
-    </figure>
+
     <figure class="photo-card">
       <img src="24.jpeg" alt="Registro fotográfico 24" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 24.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 24</figcaption>
+      <figcaption>Avenida do Somma</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="25.jpeg" alt="Registro fotográfico 25" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 25.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 25</figcaption>
+      <figcaption>Rua Armando Paulino</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="26.jpeg" alt="Registro fotográfico 26" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 26.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 26</figcaption>
+      <figcaption>Rua Armando Paulino</figcaption>
     </figure>
-    <figure class="photo-card">
-      <img src="27.jpeg" alt="Registro fotográfico 27" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="photo-missing" style="display:none">Foto 27.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 27</figcaption>
-    </figure>
+  
+   
     <figure class="photo-card">
       <img src="28.jpeg" alt="Registro fotográfico 28" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 28.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 28</figcaption>
+      <figcaption>Avenida do Somma</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="29.jpeg" alt="Registro fotográfico 29" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 29.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 29</figcaption>
+      <figcaption>Avenida do Somma</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="30.jpeg" alt="Registro fotográfico 30" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 30.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 30</figcaption>
+      <figcaption>Rua Flórida</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="31.jpeg" alt="Registro fotográfico 31" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 31.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 31</figcaption>
+      <figcaption>Rua Komoto Tadashi</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="32.jpeg" alt="Registro fotográfico 32" loading="lazy"
@@ -339,85 +335,74 @@
       <img src="33.jpeg" alt="Registro fotográfico 33" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 33.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 33</figcaption>
+      <figcaption>Rua Ouro Verde</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="34.jpeg" alt="Registro fotográfico 34" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 34.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 34</figcaption>
+      <figcaption>Rua Ouro Verde</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="35.jpeg" alt="Registro fotográfico 35" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 35.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 35</figcaption>
+      <figcaption>Rua Komoto Tadashi</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="36.jpeg" alt="Registro fotográfico 36" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 36.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 36</figcaption>
-    </figure>
-    <figure class="photo-card">
-      <img src="37.jpeg" alt="Registro fotográfico 37" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="photo-missing" style="display:none">Foto 37.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 37</figcaption>
-    </figure>
+      <figcaption>Rua Komoto Tadashi</figcaption>
+  </figure>
     <figure class="photo-card">
       <img src="38.jpeg" alt="Registro fotográfico 38" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 38.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 38</figcaption>
+      <figcaption>Rua João Batista de Campos</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="39.jpeg" alt="Registro fotográfico 39" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 39.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 39</figcaption>
+      <figcaption>Rua Flórida</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="40.jpeg" alt="Registro fotográfico 40" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 40.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 40</figcaption>
+      <figcaption>Estrada da Casa Vermelha</figcaption>
     </figure>
-    <figure class="photo-card">
-      <img src="41.jpeg" alt="Registro fotográfico 41" loading="lazy"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="photo-missing" style="display:none">Foto 41.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 41</figcaption>
-    </figure>
+    
     <figure class="photo-card">
       <img src="42.jpeg" alt="Registro fotográfico 42" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 42.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 42</figcaption>
+      <figcaption>Avenida Vereador Rubens Maziero</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="43.jpeg" alt="Registro fotográfico 43" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 43.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 43</figcaption>
+      <figcaption>Estrada da Casa Vermelha com Rompimento de fiação de 13.000 Volts</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="44.jpeg" alt="Registro fotográfico 44" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 44.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 44</figcaption>
+      <figcaption>Rua Ouro Verde</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="45.jpeg" alt="Registro fotográfico 45" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 45.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 45</figcaption>
+      <figcaption>Rua Alzira</figcaption>
     </figure>
     <figure class="photo-card">
       <img src="46.jpeg" alt="Registro fotográfico 46" loading="lazy"
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
       <div class="photo-missing" style="display:none">Foto 46.jpeg<br>Arquivo não localizado</div>
-      <figcaption>Registro fotográfico 46</figcaption>
+      <figcaption>Rua Malvina Tavares</figcaption>
     </figure>
     </div>
   </section>
@@ -427,5 +412,105 @@
 <div class="no-print" style="text-align:center;padding:16px;color:#536273;font:13px Arial">
   Para imprimir ou salvar em PDF, use <strong>Ctrl + P</strong> e selecione “Salvar como PDF”.
 </div>
+
+<div class="photo-lightbox no-print" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Visualização ampliada da fotografia">
+  <div class="lightbox-toolbar">
+    <button type="button" id="zoomOut" aria-label="Diminuir zoom" title="Diminuir zoom">−</button>
+    <button type="button" id="zoomIn" aria-label="Aumentar zoom" title="Aumentar zoom">+</button>
+    <button type="button" id="zoomReset" aria-label="Restaurar tamanho" title="Restaurar tamanho">↺</button>
+    <button type="button" id="closeLightbox" aria-label="Fechar imagem" title="Fechar">✕</button>
+  </div>
+  <img id="lightboxImage" alt="Fotografia ampliada">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+<script>
+(() => {
+  const overlay = document.getElementById('photoLightbox');
+  const enlarged = document.getElementById('lightboxImage');
+  const caption = document.getElementById('lightboxCaption');
+  const closeButton = document.getElementById('closeLightbox');
+  let zoom = 1;
+  let previousFocus = null;
+
+  function applyZoom() {
+    enlarged.style.transform = `scale(${zoom})`;
+    enlarged.classList.toggle('is-zoomed', zoom > 1);
+    enlarged.style.maxWidth = zoom > 1 ? 'none' : '100%';
+    enlarged.style.maxHeight = zoom > 1 ? 'none' : '100%';
+  }
+
+  function openPhoto(image) {
+    if (!image || !image.src || image.style.display === 'none') return;
+    previousFocus = document.activeElement;
+    enlarged.src = image.currentSrc || image.src;
+    enlarged.alt = image.alt || 'Fotografia ampliada';
+    caption.textContent = image.closest('figure')?.querySelector('figcaption')?.textContent || image.alt || '';
+    zoom = 1;
+    applyZoom();
+    overlay.classList.add('is-open');
+    document.body.classList.add('lightbox-active');
+    closeButton.focus();
+  }
+
+  function closePhoto() {
+    overlay.classList.remove('is-open');
+    document.body.classList.remove('lightbox-active');
+    enlarged.removeAttribute('src');
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+
+  document.querySelectorAll('.photo-card img').forEach(image => {
+    image.tabIndex = 0;
+    image.setAttribute('role', 'button');
+    image.setAttribute('aria-label', 'Ampliar fotografia: ' + (image.alt || 'imagem'));
+    image.addEventListener('click', () => openPhoto(image));
+    image.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openPhoto(image);
+      }
+    });
+  });
+
+  document.getElementById('zoomIn').addEventListener('click', () => {
+    zoom = Math.min(zoom + 0.25, 4);
+    applyZoom();
+  });
+  document.getElementById('zoomOut').addEventListener('click', () => {
+    zoom = Math.max(zoom - 0.25, 1);
+    applyZoom();
+  });
+  document.getElementById('zoomReset').addEventListener('click', () => {
+    zoom = 1;
+    applyZoom();
+  });
+  closeButton.addEventListener('click', closePhoto);
+  overlay.addEventListener('click', event => {
+    if (event.target === overlay) closePhoto();
+  });
+  enlarged.addEventListener('click', () => {
+    zoom = zoom > 1 ? 1 : 2;
+    applyZoom();
+  });
+  document.addEventListener('keydown', event => {
+    if (!overlay.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closePhoto();
+    if (event.key === '+' || event.key === '=') {
+      zoom = Math.min(zoom + 0.25, 4);
+      applyZoom();
+    }
+    if (event.key === '-') {
+      zoom = Math.max(zoom - 0.25, 1);
+      applyZoom();
+    }
+  });
+  enlarged.addEventListener('wheel', event => {
+    event.preventDefault();
+    zoom = Math.max(1, Math.min(4, zoom + (event.deltaY < 0 ? 0.2 : -0.2)));
+    applyZoom();
+  }, { passive: false });
+})();
+</script>
+
 </body>
 </html>
